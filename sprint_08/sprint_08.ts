@@ -12,7 +12,12 @@ console.log(obj_01)
 // Task 02
 // Создайте объект obj_02 с полями: role, email, vip. Поле role содержит строку 'admin', поле email содержит 'ppprrr@mail.ua', а поле vip укажите как необязательное, числовое. Выведите объект в консоль.
 
-// const obj_02 
+const obj_02 : {role: string, email: string, vip?: number}  = {
+    role: "admin",
+    email: "ppprrr@mail.ua",
+    vip: 2
+}
+console.log(obj_02)
 
 
 // Task 03
