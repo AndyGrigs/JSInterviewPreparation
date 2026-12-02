@@ -28,9 +28,9 @@ const obj_03: { city: string, zip: number } = {
     zip: 64101
 }
 
-// const f_03 = (): тут укажите тип => {
+const f_03 = (obj): string => {
     
-// }
+}
 
 // document.querySelector('.b-3').addEventListener('click', (): void => {
     // document.querySelector('.out-3').textContent = f_03();
