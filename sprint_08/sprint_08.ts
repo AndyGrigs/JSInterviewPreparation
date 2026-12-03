@@ -29,12 +29,14 @@ const obj_03: { city: string, zip: number } = {
 }
 
 const f_03 = (obj): string => {
-    
+    return Object.values(obj).join(' ')
 }
+console.log(f_03(obj_03))
 
-// document.querySelector('.b-3').addEventListener('click', (): void => {
-    // document.querySelector('.out-3').textContent = f_03();
-// });
+
+ document.querySelector('.b-3').addEventListener('click', (): void => {
+    document.querySelector('.out-3').textContent = f_03();
+ });
 
 
 // Task 04
