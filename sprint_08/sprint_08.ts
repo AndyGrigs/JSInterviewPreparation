@@ -28,7 +28,7 @@ const obj_03: { city: string, zip: number } = {
     zip: 64101
 }
 
-const f_03 = (obj): string => {
+const f_03 = (obj:{ city: string, zip: number }): string => {
     return Object.values(obj).join(' ')
 }
 console.log(f_03(obj_03))
