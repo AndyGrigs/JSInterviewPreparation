@@ -21,11 +21,13 @@ const obj_03 = {
     city: 'Kansas City',
     zip: 64101
 };
-// const f_03 = (): тут укажите тип => {
-// }
-// document.querySelector('.b-3').addEventListener('click', (): void => {
-// document.querySelector('.out-3').textContent = f_03();
-// });
+const f_03 = (obj) => {
+    return Object.values(obj).join(' ');
+};
+console.log(f_03(obj_03));
+document.querySelector('.b-3')?.addEventListener('click', () => {
+    document.querySelector('.out-3').textContent = f_03(obj_03);
+});
 // Task 04
 //  Создан объект obj_03. Напишите функцию, которая возвращает строку, где ключи объекта перечислены через пробел. Тип функции укажите самостоятельно.
 // const f_04 = (): тут укажите тип => {

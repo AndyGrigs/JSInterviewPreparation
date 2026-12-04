@@ -34,8 +34,8 @@ const f_03 = (obj:{ city: string, zip: number }): string => {
 console.log(f_03(obj_03))
 
 
- document.querySelector('.b-3').addEventListener('click', (): void => {
-    document.querySelector('.out-3').textContent = f_03();
+ document.querySelector('.b-3')?.addEventListener('click', (): void => {
+    document.querySelector('.out-3')!.textContent = f_03(obj_03);
  });
 
 
