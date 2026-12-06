@@ -60,12 +60,13 @@ const obj_05: { name: string, specifications: string[] } = {
     specifications: ["IntenseSpeed", "Intelligence", "Teleportation", "Bite"]
 }
 
-// const f_05 = (): тут укажите тип => {
-// }
+const f_05 = (): string => {
+    return obj_05.specifications.join('_');
+}
 
-// document.querySelector('.b-5').addEventListener('click', (): void => {
-    // document.querySelector('.out-5').textContent = f_05();
-// });
+document.querySelector('.b-5')?.addEventListener('click', (): void => {
+    document.querySelector('.out-5')!.textContent = f_05();
+});
 
 
 // Task 06
