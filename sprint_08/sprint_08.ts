@@ -60,12 +60,12 @@ const obj_05: { name: string, specifications: string[] } = {
     specifications: ["IntenseSpeed", "Intelligence", "Teleportation", "Bite"]
 }
 
-const f_05 = (): string => {
-    return obj_05.specifications.join('_');
+const f_05 = (obj: { name: string, specifications: string[] } ): string => {
+    return obj.specifications.join('_');
 }
 
 document.querySelector('.b-5')?.addEventListener('click', (): void => {
-    document.querySelector('.out-5')!.textContent = f_05();
+    document.querySelector('.out-5')!.textContent = f_05(obj_05);
 });
 
 
@@ -78,13 +78,21 @@ const obj_06: { 'yellow': string, 'red': string, 'green': string } = {
     green: "G",
 }
 
-// const f_06 = ():тут укажите тип => {
-   
-// }
+const f_06 = (obj: { 'yellow': string, 'red': string, 'green': string } ):string => {
+   let res: string = '';
+   for (const key in obj){
+    if (res) res += '_'
+    res += obj[key as keyof typeof obj]
+   }
 
-// document.querySelector('.b-6').addEventListener('click', (): void => {
-    // document.querySelector('.out-6').textContent = f_06();
-// });
+   return res;
+   
+   
+}
+
+document.querySelector('.b-6')!.addEventListener('click', (): void => {
+    document.querySelector('.out-6')!.textContent = f_06(obj_06);
+});
 
 // Task 07
 // Создан объект obj_07. Напишите функцию, которая возвращает самое большое число в свойстве balls. Тип функций укажите самостоятельно.
