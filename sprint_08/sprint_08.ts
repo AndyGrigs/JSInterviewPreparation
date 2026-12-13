@@ -102,12 +102,13 @@ const obj_07: { name: string, balls: number[] } = {
     balls: [21, 19, 22, 17, 13, 9]
 }
 
-// const f_07 = (): тут укажите тип => {
-// }
+const f_07 = (obj: { name: string, balls: number[]}): number=> {
+    return Math.max(...obj.balls);
+ }
 
-// document.querySelector('.b-7').addEventListener('click', (): void => {
-    // document.querySelector('.out-7').textContent = String(f_07());
-// });
+document.querySelector('.b-7')!.addEventListener('click', (): void => {
+    document.querySelector('.out-7')!.textContent = String(f_07(obj_07));
+});
 
 // Task 08
 // Создан объект obj_08. Напишите функцию, которая все свойства объекта приводит к нижнему регистру и удаляет пробелы по краям.
