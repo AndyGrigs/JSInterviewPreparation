@@ -119,14 +119,19 @@ const obj_08: { name: string, email: string, username: string } = {
     username: 'Rundic UOzlik'
 }
 
-// const f_08 = (): тут укажите тип => {
-  
-// }
+const f_08 = (o: { name: string, email: string, username: string }): { name: string, email: string, username: string } => {
+    
+    return {
+        name: o.name.trim().toLowerCase(),
+        email: o.email.trim().toLowerCase(),
+        username: o.username.trim().toLowerCase()
+    };
+};
 
-// document.querySelector('.b-8').addEventListener('click', (): void => {
-    // f_08();
-//     console.log(obj_08);
-// });
+document.querySelector('.b-8')!.addEventListener('click', (): void => {
+    const result = f_08(obj_08);
+    console.log(result);
+});
 
 
 // Task 09
