@@ -142,14 +142,17 @@ const obj_09: { band: string, members: string[], location?: string } = {
     members: ['Serj', 'Daron', 'Shavo', 'John']
 }
 
-// const f_09 = (): тут укажите тип => {
-    
-// }
+const f_09 = (o: { band: string, members: string[], location?: string }): { band: string, members: string[], location?: string } => {
+    return {
+        ...o,
+        members: o.members.sort()
+    };
+};
 
-// document.querySelector('.b-9').addEventListener('click', (): void => {
-    // f_09();
-//     console.log(obj_09);
-// });
+document.querySelector('.b-9')!.addEventListener('click', (): void => {
+    const result = f_09(obj_09);
+    console.log(result);
+});
 
 // Task 10
 // Создан объект obj_10. Напишите функцию f_10. Функция удаляет с раздела data записи длина которых не равна 6.
@@ -167,13 +170,14 @@ const obj_10: { date: string, data: string[] } = {
     ]
 }
 
-// const f_10 = (): тут укажите тип => {
-// }
+const f_10 = (obj: { data: string[] }) => {
+    obj.data = obj.data.filter((item) => item.length === 6);
+}
 
-// document.querySelector('.b-10').addEventListener('click', (): void => {
-    // f_10();
-//     console.log(obj_10.data);
-// });
+ document.querySelector('.b-10')!.addEventListener('click', (): void => {
+     f_10(obj_10);
+    console.log(obj_10.data);
+});
 
 
 // Task 11
