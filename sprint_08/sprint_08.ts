@@ -187,9 +187,9 @@ const f_11 = (): { hero: string, strength: number } => {
     return { 'hero': 'thor', strength: 10 };
 }
 
-// document.querySelector('.b-11').addEventListener('click', (): void => {
-//     console.log(f_11());
-// });
+document.querySelector('.b-11')!.addEventListener('click', (): void => {
+    console.log(f_11());
+});
 
 
 // Task 12
@@ -202,13 +202,14 @@ const obj_12: { title: string, step: number, defense: number, stamina: number, h
     hit: [3, 4, 5]
 }
 
-// const f_12 = (): { title: string, step: number, defense: number, stamina: number } => {
-//     return;
-// }
+const f_12 = (obj: { title: string, step: number, defense: number, stamina: number, hit: number[] }): { title: string, step: number, defense: number, stamina: number } => {
+    const { hit, ...rest} = obj;
+    return rest;
+}
 
-// document.querySelector('.b-12').addEventListener('click', (): void => {
-//     console.log(f_12());
-// });
+document.querySelector('.b-12')!.addEventListener('click', (): void => {
+    console.log(f_12(obj_12));
+});
 
 // Task 13
 // Функция получает объект как аргумент, возвращает значение свойства title. Не забывайте прописывать тип функции!!!

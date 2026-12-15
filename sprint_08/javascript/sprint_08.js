@@ -73,11 +73,12 @@ const obj_07 = {
     name: 'shooting',
     balls: [21, 19, 22, 17, 13, 9]
 };
-// const f_07 = (): тут укажите тип => {
-// }
-// document.querySelector('.b-7').addEventListener('click', (): void => {
-// document.querySelector('.out-7').textContent = String(f_07());
-// });
+const f_07 = (obj) => {
+    return Math.max(...obj.balls);
+};
+document.querySelector('.b-7').addEventListener('click', () => {
+    document.querySelector('.out-7').textContent = String(f_07(obj_07));
+});
 // Task 08
 // Создан объект obj_08. Напишите функцию, которая все свойства объекта приводит к нижнему регистру и удаляет пробелы по краям.
 const obj_08 = {
@@ -85,24 +86,33 @@ const obj_08 = {
     email: 'potter_DEER@howards.MagiC ',
     username: 'Rundic UOzlik'
 };
-// const f_08 = (): тут укажите тип => {
-// }
-// document.querySelector('.b-8').addEventListener('click', (): void => {
-// f_08();
-//     console.log(obj_08);
-// });
+const f_08 = (o) => {
+    return {
+        name: o.name.trim().toLowerCase(),
+        email: o.email.trim().toLowerCase(),
+        username: o.username.trim().toLowerCase()
+    };
+};
+document.querySelector('.b-8').addEventListener('click', () => {
+    const result = f_08(obj_08);
+    console.log(result);
+});
 // Task 09
 // Создан объект obj_09. Напишите функцию, которая сортирует строки в свойстве members по алфавиту. 
 const obj_09 = {
     band: 'System of a Town',
     members: ['Serj', 'Daron', 'Shavo', 'John']
 };
-// const f_09 = (): тут укажите тип => {
-// }
-// document.querySelector('.b-9').addEventListener('click', (): void => {
-// f_09();
-//     console.log(obj_09);
-// });
+const f_09 = (o) => {
+    return {
+        ...o,
+        members: o.members.sort()
+    };
+};
+document.querySelector('.b-9').addEventListener('click', () => {
+    const result = f_09(obj_09);
+    console.log(result);
+});
 // Task 10
 // Создан объект obj_10. Напишите функцию f_10. Функция удаляет с раздела data записи длина которых не равна 6.
 const obj_10 = {
@@ -117,20 +127,21 @@ const obj_10 = {
         '14235687'
     ]
 };
-// const f_10 = (): тут укажите тип => {
-// }
-// document.querySelector('.b-10').addEventListener('click', (): void => {
-// f_10();
-//     console.log(obj_10.data);
-// });
+const f_10 = (obj) => {
+    obj.data = obj.data.filter((item) => item.length === 6);
+};
+document.querySelector('.b-10').addEventListener('click', () => {
+    f_10(obj_10);
+    console.log(obj_10.data);
+});
 // Task 11
 // Изучите работу функции f_11. Изучите как функция возвращает объект.
 const f_11 = () => {
     return { 'hero': 'thor', strength: 10 };
 };
-// document.querySelector('.b-11').addEventListener('click', (): void => {
-//     console.log(f_11());
-// });
+document.querySelector('.b-11').addEventListener('click', () => {
+    console.log(f_11());
+});
 // Task 12
 // Создан объект obj_12. Напишите функцию f_12, которая возвращает копию объекта obj_12 без свойства hit.
 const obj_12 = {
@@ -140,12 +151,13 @@ const obj_12 = {
     stamina: 14,
     hit: [3, 4, 5]
 };
-// const f_12 = (): { title: string, step: number, defense: number, stamina: number } => {
-//     return;
-// }
-// document.querySelector('.b-12').addEventListener('click', (): void => {
-//     console.log(f_12());
-// });
+const f_12 = (obj) => {
+    const { hit, ...rest } = obj;
+    return rest;
+};
+document.querySelector('.b-12').addEventListener('click', () => {
+    console.log(f_12(obj_12));
+});
 // Task 13
 // Функция получает объект как аргумент, возвращает значение свойства title. Не забывайте прописывать тип функции!!!
 const obj_13 = {
